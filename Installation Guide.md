@@ -12,7 +12,8 @@ Now, let's download squt from GitHub in the folder of your choice, say /usr/src 
 ```bash
 cd /usr/src
 wget https://github.com/ducksmanager/squt/zipball/master -O squt.zip
-unzip squt.zip -d squt
+unzip squt.zip
+mv ducksmanager-squt* squt
 rm squt.zip
 ```
 
@@ -44,7 +45,7 @@ In order to make MyParse (the Perl module that will parse your MySQL queries) wo
 
 ```bash
 cd /usr/src/mysql-5.0.45
-cat /usr/src/squt/lib/parser/DBIx-MyParse/mysql.patch | patch -p1
+cat /usr/src/squt/parser/DBIx-MyParse-0.88/mysql.patch | patch -p1
 ```
 
 
@@ -59,7 +60,7 @@ make
 All right, now we need to install MyParse, our friend to help us interact with MySQL to parse the queries. Here we go :
 
 ```bash
-cd /usr/src/squt/lib/parser/DBIx-MyParse/
+cd /usr/src/squt/parser/DBIx-MyParse-0.88/
 perl Makefile.PL
 ```
 
