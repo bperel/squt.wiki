@@ -7,7 +7,7 @@ apt-get install wget make unzip g++ libncurses5-dev
 ```
 
 
-Now, let's download squt from GitHub in the folder of your choice, say /usr/src, then unzip it and remove the original zip :
+Now, let's download squt from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then unzip it and remove the original zip :
 
 ```bash
 cd /usr/src
@@ -43,15 +43,15 @@ rm DBIx-MyParse-0.88.tar.gz*
 In order to make MyParse (the Perl module that will parse your MySQL queries) work, we need to patch the MySQL source :
 
 ```bash
-cd /path/to/mysql-5.0.45
-cat /path/to/squt/lib/parser/DBIx-MyParse/mysql.patch | patch -p1
+cd /usr/src/mysql-5.0.45
+cat /usr/src/squt/lib/parser/DBIx-MyParse/mysql.patch | patch -p1
 ```
 
 
 Now, let's buils MySQL from our patched source (now is the time to take a cup of coffee : it can take a while) :
 
 ```bash
-cd /path/to/mysql-5.0.45
+cd /usr/src/mysql-5.0.45
 ./configure --with-embedded-server
 make
 ```
@@ -59,7 +59,7 @@ make
 All right, now we need to install MyParse, our friend to help us interact with MySQL to parse the queries. Here we go :
 
 ```bash
-cd /path/to/squt/lib/parser/DBIx-MyParse/
+cd /usr/src/squt/lib/parser/DBIx-MyParse/
 perl Makefile.PL
 ```
 
