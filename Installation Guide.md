@@ -1,20 +1,29 @@
 ## Ubuntu
 
+### Install dependencies
+
 First of all, let's install missing dependancies if necessary :
 
 ```bash
 apt-get install wget make unzip g++ libncurses5-dev
 ```
 
+### Set up the rest
+
 
 Now, let's download squt from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then unzip it and remove the original zip :
 
 ```bash
 cd /usr/src
-wget https://github.com/ducksmanager/squt/zipball/master -O squt.zip
+wget --no-check-certificate https://github.com/ducksmanager/squt/zipball/master -O squt.zip
 unzip squt.zip
 mv ducksmanager-squt* squt
 rm squt.zip
+cd squt/parser
+wget --no-check-certificate https://github.com/ducksmanager/DBIx-MyParse/zipball/master -O myparse.zip
+unzip myparse.zip
+mv ducksmanager-DBIx* DBIx-MyParse-0.88
+rm myparse.zip
 ```
 
 
@@ -53,7 +62,7 @@ Now, let's buils MySQL from our patched source (now is the time to take a cup of
 
 ```bash
 cd /usr/src/mysql-5.0.45
-./configure --with-embedded-server
+./configure --with-embedded-server --enable-shared
 make
 ```
 
@@ -85,18 +94,33 @@ sudo apt-get install apache2 php5 libapache2-mod-php5
 
 If not already done, download Cygwin from http://cygwin.com/setup.exe and install it.
 
-In the "Select packages" screen, apart from the default packages, add the following ones :
+Launch it the following way :
+```
+cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
+```
+
+Check "Install from Internet".
+On Choose Download Site(s) page, select a distro mirror, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the User URL field and press Add (making sure that both are highlighted).
+
+On the "Select packages" screen, apart from the default packages, add the following ones :
 unzip
+zlib
+mingw-zlib1
 gcc-g++
+perl
 libncurses-devel
 wget
 cmake
 make
 libopenssl100
+patch
+
+Then, go to the "Set up the rest" part, above on this page.
 
 
+## Known issues
 
-### Known issues
+### Bug with Cygwin, Windows 8 and the LANG environment variable
 
 On Windows 8 Developer Preview, bug on make. To prevent it, change the LANG environment variable before :
 LANG=fr_FR.UTF-8
@@ -105,7 +129,9 @@ LANG=fr_FR.UTF-8
 SET LANG=C
 ```
 
-I get an error on make :
+### Complation error with unvis.c
+
+If you get this error on make :
 ```bash
 np/unvis.c:81: error: parse error before "int"
 np/unvis.c:86: error: parse error before '{' token
@@ -116,7 +142,7 @@ Don't really know what is exactly the problem, but commenting the lines
 ifdef __warn_references
 __warn_references(unvis,
     "warning: reference to compatibility unvis(); include <vis.h> for correct reference")
-#endif
+\#endif
 ```
-in path/to/mysql-5.0.45/cmd-line-utils/libedit/np/unvis.c
+in /usr/src/mysql-5.0.45/cmd-line-utils/libedit/np/unvis.c
 seems to fix the issue
