@@ -94,9 +94,9 @@ sudo apt-get install apache2 php5 libapache2-mod-php5
 
 If not already done, download Cygwin from http://cygwin.com/setup.exe and install it.
 
-Launch it the following way :
+Launch it from cmd the following way :
 ```
-cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
+/path/to/cygwin/bin/cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
 ```
 
 Check "Install from Internet".
