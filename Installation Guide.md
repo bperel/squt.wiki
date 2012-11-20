@@ -100,7 +100,7 @@ Launch it from cmd the following way :
 ```
 
 Check "Install from Internet".
-On Choose Download Site(s) page, select a distro mirror, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the User URL field and press Add (making sure that both are highlighted).
+On Choose Download Site(s) page, select a distro mirror, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the User URL field and press Add (make sure that both are highlighted).
 
 On the "Select packages" screen, apart from the default packages, add the following ones then finish the setup :
 ```
@@ -130,7 +130,7 @@ On Windows 8 Developer Preview, there is an issue on make. To prevent it, change
 SET LANG=fr_FR.UTF-8
 ```
 
-### Complation error with unvis.c
+### Compilation error with unvis.c
 
 If you get this error when make-ing mysql :
 ```bash
