@@ -12,6 +12,7 @@ apt-get install wget make unzip g++ libncurses5-dev
 
 
 Now, let's download squt from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then unzip it and remove the original zip :
+Now, let's download squt (along with MyParse, our MySQL parser) from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then let's unzip them and remove the original zips :
 
 ```bash
 cd /usr/src
@@ -66,7 +67,7 @@ cd /usr/src/mysql-5.0.45
 make
 ```
 
-All right, now we need to install MyParse, our friend to help us interact with MySQL to parse the queries. Here we go :
+All right, now we need to install our parser friend MyParse. Here we go :
 
 ```bash
 cd /usr/src/squt/parser/DBIx-MyParse-0.88/
@@ -83,7 +84,7 @@ mkdir /tmp/myparse/test
 make test
 ```
 
-Done ? Now, if you don't have Apache and PHP, install them (we don't need to install MySQL server since we'll use our own compiled version of it) :
+Done ? Now, if you don't have Apache and PHP, install them (we don't need to install MySQL server again since we'll use our own compiled version of it) :
 
 ```bash
 sudo apt-get install apache2 php5 libapache2-mod-php5
@@ -94,10 +95,13 @@ sudo apt-get install apache2 php5 libapache2-mod-php5
 
 If not already done, download Cygwin from http://cygwin.com/setup.exe and run it.
 
+
 Check "Install from Internet".
+On Choose Download Site(s) page, select a distro mirror, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the User URL field and press Add (making sure that both are highlighted).
 
 On Choose Download Site(s) page, select a distro mirror, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the User URL field and press Add (making sure that both are highlighted).
 
+On the "Select packages" screen, apart from the default packages, add the following ones :
 On the "Select packages" screen, add the following ones (leave the default ones checked) :
 unzip
 zlib
@@ -110,6 +114,7 @@ cmake
 make
 libopenssl100
 patch
+```
 
 Then, go to the "Set up the rest" part, above on this page.
 
@@ -118,22 +123,21 @@ Then, go to the "Set up the rest" part, above on this page.
 
 ### Bug with Cygwin, Windows 8 and the LANG environment variable
 
-On Windows 8 Developer Preview, bug on make. To prevent it, change the LANG environment variable before :
-LANG=fr_FR.UTF-8
+On Windows 8 Developer Preview, there is an issue on make. To prevent it, change the LANG environment variable before running make :
 
 ```bash
-SET LANG=C
+SET LANG=fr_FR.UTF-8
 ```
 
-### Complation error with unvis.c
+### Compilation error with unvis.c
 
-If you get this error on make :
+If you get this error when make-ing mysql :
 ```bash
 np/unvis.c:81: error: parse error before "int"
 np/unvis.c:86: error: parse error before '{' token
 ```
 
-Don't really know what is exactly the problem, but commenting the lines
+Commenting the lines
 ```c
 ifdef __warn_references
 __warn_references(unvis,
@@ -141,4 +145,4 @@ __warn_references(unvis,
 \#endif
 ```
 in /usr/src/mysql-5.0.45/cmd-line-utils/libedit/np/unvis.c
-seems to fix the issue
+seems to fix the issue.
