@@ -8,10 +8,15 @@ First of all, let's install missing dependancies if necessary :
 apt-get install wget make unzip g++ libncurses5-dev
 ```
 
+If you don't have Apache and PHP, install the following packages too :
+```bash
+apt-get install apache2 php libapache2-mod-php5
+```
+
+
 ### Set up the rest
 
 
-Now, let's download squt from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then unzip it and remove the original zip :
 Now, let's download squt (along with MyParse, our MySQL parser) from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then let's unzip them and remove the original zips :
 
 ```bash
@@ -91,24 +96,25 @@ mkdir /tmp/myparse/test
 make test
 ```
 
-Done ? Now, if you don't have Apache and PHP, install them (we don't need to install MySQL server again since we'll use our own compiled version of it) :
+Done ? No error ? Then we're ready to go !
 
-```bash
-sudo apt-get install apache2 php5 libapache2-mod-php5
-```
 
 
 ## Windows
 
 If not already done, download Cygwin from http://cygwin.com/setup.exe and run it.
 
-
 Check "Install from Internet".
-On Choose Download Site(s) page, select a distro mirror, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the User URL field and press Add (making sure that both are highlighted).
+On Choose Download Site(s) page, select a distro mirror.
+Click "Next" until the end of the process, without adding any additional package for the moment.
 
-On Choose Download Site(s) page, select a distro mirror, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the User URL field and press Add (making sure that both are highlighted).
+Now we're going to relaunch Cygwin, but this time we will indicate to him an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
+```bash
+/path/to/cygwin/bin/cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
+```
 
-On the "Select packages" screen, apart from the default packages, add the following ones :
+On the "Choose Download Site(s)" screen, choose some server in the list, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add (making sure that both are highlighted). Click on "Next".
+
 On the "Select packages" screen, add the following ones (leave the default ones checked) :
 unzip
 zlib
@@ -125,12 +131,13 @@ patch
 
 Then, go to the "Set up the rest" part, above on this page.
 
+Finally, on the Windows side, install or launch Wamp Server.
 
 ## Known issues
 
 ### Bug with Cygwin, Windows 8 and the LANG environment variable
 
-On Windows 8 Developer Preview, there is an issue on make. To prevent it, change the LANG environment variable before running make :
+On Windows 8 Developer Preview, there may be an issue on make. To prevent it, change the LANG environment variable before running make :
 
 ```bash
 SET LANG=fr_FR.UTF-8
