@@ -22,8 +22,8 @@ rm squt.zip
 cd squt/parser
 wget --no-check-certificate https://github.com/ducksmanager/DBIx-MyParse/zipball/master -O myparse.zip
 unzip myparse.zip
-mv ducksmanager-DBIx* DBIx-MyParse-0.88
-rm myparse.zip
+mv ducksmanager-DBIx*/* DBIx-MyParse-0.88
+rm -r myparse.zip ducksmanager-DBIx*
 ```
 
 
@@ -58,7 +58,7 @@ cat /usr/src/squt/parser/DBIx-MyParse-0.88/mysql.patch | patch -p1
 ```
 
 
-Now, let's buils MySQL from our patched source (now is the time to take a cup of coffee : it can take a while) :
+Now, let's build MySQL from our patched source (now is the time to take a cup of coffee : it can take a while) :
 
 ```bash
 cd /usr/src/mysql-5.0.45
@@ -92,17 +92,13 @@ sudo apt-get install apache2 php5 libapache2-mod-php5
 
 ## Windows
 
-If not already done, download Cygwin from http://cygwin.com/setup.exe and install it.
-
-Launch it the following way :
-```
-cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
-```
+If not already done, download Cygwin from http://cygwin.com/setup.exe and run it.
 
 Check "Install from Internet".
+
 On Choose Download Site(s) page, select a distro mirror, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the User URL field and press Add (making sure that both are highlighted).
 
-On the "Select packages" screen, apart from the default packages, add the following ones :
+On the "Select packages" screen, add the following ones (leave the default ones checked) :
 unzip
 zlib
 mingw-zlib1
