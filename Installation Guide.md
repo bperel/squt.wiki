@@ -67,6 +67,13 @@ cd /usr/src/mysql-5.0.45
 make
 ```
 
+To complete our work with the compilation of MySQL we need to make the MySQL be shared :
+```bash
+cd /usr/src/mysql-5.0.45
+cd sql/share
+make install
+```
+
 All right, now we need to install our parser friend MyParse. Here we go :
 
 ```bash
@@ -144,5 +151,5 @@ __warn_references(unvis,
     "warning: reference to compatibility unvis(); include <vis.h> for correct reference")
 \#endif
 ```
-in /usr/src/mysql-5.0.45/cmd-line-utils/libedit/np/unvis.c
+in /usr/src/mysql-5.0.45/cmd-line-utils/libedit/np/unvis.c (lines 59-62)
 seems to fix the issue.
