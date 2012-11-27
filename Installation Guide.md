@@ -1,6 +1,7 @@
-## Ubuntu
+## Installing dependencies
 
-### Install dependencies
+### Ubuntu
+
 
 First of all, let's install missing dependancies if necessary :
 
@@ -13,8 +14,43 @@ If you don't have Apache and PHP, install the following packages too :
 apt-get install apache2 php libapache2-mod-php5
 ```
 
+Then, go to the "The main thing" part, hereunder on this page, for the rest of the installation.
 
-### Set up the rest
+### Windows
+
+If not already done, download Cygwin from http://cygwin.com/setup.exe and run it.
+
+Check "Install from Internet".
+On Choose Download Site(s) page, select a distro mirror.
+Click "Next" until the end of the process, without adding any additional package for the moment.
+
+Now we're going to relaunch Cygwin, but this time we will indicate to him an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
+```bash
+/path/to/cygwin/bin/cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
+```
+
+On the "Choose Download Site(s)" screen, choose some server in the list, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add (making sure that both are highlighted). Click on "Next".
+
+On the "Select packages" screen, add the following ones (leave the default ones checked) :
+```
+unzip
+zlib
+mingw-zlib1
+gcc-g++
+perl
+libncurses-devel
+wget
+cmake
+make
+libopenssl100
+patch
+```
+
+Then, go to the "The main thing" part, hereunder on this page, for the rest of the installation.
+
+Finally, on the Windows side, install or launch Wamp Server.
+
+## The main thing
 
 
 Now, let's download squt (along with MyParse, our MySQL parser) from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then let's unzip them and remove the original zips :
@@ -96,42 +132,13 @@ mkdir /tmp/myparse/test
 make test
 ```
 
-Done ? No error ? Then we're ready to go !
+Done ? No error ? Then we're ready to go ! 
 
 
+## Configuring squt
 
-## Windows
+The only thing to configure is the way PHP will get the parsing information from the Perl parser. This is in the [front-end/config.php](../blob/master/front-end/config.php) file.
 
-If not already done, download Cygwin from http://cygwin.com/setup.exe and run it.
-
-Check "Install from Internet".
-On Choose Download Site(s) page, select a distro mirror.
-Click "Next" until the end of the process, without adding any additional package for the moment.
-
-Now we're going to relaunch Cygwin, but this time we will indicate to him an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
-```bash
-/path/to/cygwin/bin/cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
-```
-
-On the "Choose Download Site(s)" screen, choose some server in the list, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add (making sure that both are highlighted). Click on "Next".
-
-On the "Select packages" screen, add the following ones (leave the default ones checked) :
-unzip
-zlib
-mingw-zlib1
-gcc-g++
-perl
-libncurses-devel
-wget
-cmake
-make
-libopenssl100
-patch
-```
-
-Then, go to the "Set up the rest" part, above on this page.
-
-Finally, on the Windows side, install or launch Wamp Server.
 
 ## Known issues
 
