@@ -135,9 +135,11 @@ make test
 Done ? No error ? Then we're ready to go ! 
 
 
+
 ## Configuring squt
 
 The only thing to configure is the way PHP will get the parsing information from the Perl parser. This is in the [front-end/config.php](../blob/master/front-end/config.php) file.
+
 
 
 ## Known issues
