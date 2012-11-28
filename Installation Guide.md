@@ -6,7 +6,7 @@
 First of all, let's install missing dependancies if necessary :
 
 ```bash
-apt-get installunzip zlib1g g++ perl libncurses5-dev wget cmake make openssl patch
+apt-get install git unzip zlib1g g++ perl libncurses5-dev wget cmake make openssl patch
 ```
 
 If you don't have Apache and PHP, install the following packages too :
@@ -33,6 +33,7 @@ On the "Choose Download Site(s)" screen, choose some server in the list, then en
 
 On the "Select packages" screen, add the following ones (leave the default ones checked) :
 ```
+git
 unzip
 zlib
 mingw-zlib1
@@ -53,19 +54,11 @@ Finally, on the Windows side, install or launch Wamp Server.
 ## The main thing
 
 
-Now, let's download squt (along with MyParse, our MySQL parser) from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then let's unzip them and remove the original zips :
+Now, let's download squt and its submodules from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then let's unzip them and remove the original zips :
 
 ```bash
 cd /usr/src
-wget --no-check-certificate https://github.com/ducksmanager/squt/zipball/master -O squt.zip
-unzip squt.zip
-mv ducksmanager-squt* squt
-rm squt.zip
-cd squt/parser
-wget --no-check-certificate https://github.com/ducksmanager/DBIx-MyParse/zipball/master -O myparse.zip
-unzip myparse.zip
-mv ducksmanager-DBIx*/* DBIx-MyParse-0.88
-rm -r myparse.zip ducksmanager-DBIx*
+git clone --recursive --progress -v  "git://github.com/ducksmanager/squt.git"
 ```
 
 
