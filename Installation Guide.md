@@ -54,7 +54,7 @@ Finally, on the Windows side, install or launch Wamp Server.
 ## The main thing
 
 
-Now, let's download squt and its submodules from GitHub in the folder of your choice, say /usr/src (we'll assume that you use this path in the following steps), then let's unzip them and remove the original zips :
+Now, let's clone squt and its submodules from GitHub in a directory, say /usr/src (we'll assume that you use this path in the following steps) :
 
 ```bash
 cd /usr/src
