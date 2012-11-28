@@ -6,7 +6,7 @@
 First of all, let's install missing dependancies if necessary :
 
 ```bash
-apt-get install wget make unzip g++ libncurses5-dev
+apt-get installunzip zlib1g g++ perl libncurses5-dev wget cmake make openssl patch
 ```
 
 If you don't have Apache and PHP, install the following packages too :
