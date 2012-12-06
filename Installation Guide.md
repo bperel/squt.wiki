@@ -62,7 +62,7 @@ git clone --recursive --progress -v  "git://github.com/ducksmanager/squt.git"
 ```
 
 
-squt uses MySQL's source code to parse queries. That's why we now need to download MySQL 5.0.45's tgz (once again, I personally use /usr/src), then extract it and remove the original tgz:
+squt uses MySQL's source code to parse queries. That's why we now need to download MySQL 5.0.45's tgz (once again, I personally use /usr/src ; and yes, 5.0.45 is the only MySQL version supported by the parser for now), then extract it and remove the original tgz:
 
 ```bash
 cd /usr/src
