@@ -10,6 +10,7 @@ apt-get install git unzip zlib1g g++ perl libncurses5-dev wget cmake make openss
 ```
 
 If you don't have Apache and PHP, install the following packages too :
+
 ```bash
 apt-get install apache2 php libapache2-mod-php5
 ```
@@ -18,6 +19,7 @@ Then, go to the "The main thing" part, hereunder on this page, for the rest of t
 
 ### Windows
 
+
 If not already done, download Cygwin from http://cygwin.com/setup.exe and run it.
 
 Check "Install from Internet".
@@ -25,13 +27,14 @@ On Choose Download Site(s) page, select a distro mirror.
 Click "Next" until the end of the process, without adding any additional package for the moment.
 
 Now we're going to relaunch Cygwin, but this time we will indicate to him an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
+
 ```bash
 /path/to/cygwin/bin/cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
 ```
 
 On the "Choose Download Site(s)" screen, choose some server in the list, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add (making sure that both are highlighted). Click on "Next".
 
-On the "Select packages" screen, add the following ones (leave the default ones checked) :
+On the "Select packages" screen, add the following ones (leave the default ones checked ; if several versions of the packages are proposed, check the most recent one) :
 ```
 git
 unzip
@@ -48,8 +51,6 @@ patch
 ```
 
 Then, go to the "The main thing" part, hereunder on this page, for the rest of the installation.
-
-Finally, on the Windows side, install or launch Wamp Server.
 
 ## The main thing
 
@@ -71,20 +72,6 @@ tar xvzf mysql-5.0.45.tar.gz
 rm mysql-5.0.45.tar.gz
 ```
 
-
-<!--- 
-(This part has been adapted from the README of Philip Stoev's MyParse) -->
-<!--- 
-Download MyParse (a Perl module used by squt to parse MySQL queries) from Sourceforge. Pick up your favorite mirror from the project download page on Sourceforge (http://sourceforge.net/projects/myparse/files/latest/download). Here's an example :
-
-```bash
-wget http://downloads.sourceforge.net/project/myparse/myparse/latest/DBIx-MyParse-0.88.tar.gz?r=http%3A%2F%2Fsourceforge.net%2Fprojects%2Fmyparse%2Ffiles%2Flatest%2Fdownload&ts=1350499956&use_mirror=voxel
-tar xvzf DBIx*
-rm DBIx-MyParse-0.88.tar.gz*
-```
-
-
- -->
 In order to make MyParse (the Perl module that will parse your MySQL queries) work, we need to patch the MySQL source :
 
 ```bash
@@ -125,13 +112,62 @@ mkdir /tmp/myparse/test
 make test
 ```
 
-Done ? No error ? Then we're ready to go ! 
+Done ? No error ? All is left to do is configuring squt ! It will be quick.
 
+
+## Configuring Apache
+
+### Debian/Ubuntu
+
+Edit httpd.conf or apache.conf, and add the following at the end of the file :
+
+```
+Alias /squt "/usr/src/squt/" 
+<Directory "/usr/src/squt/">
+    Options Indexes FollowSymLinks MultiViews
+    AllowOverride all
+        Order Allow,Deny
+             Allow from all
+</Directory>
+```
+
+Then restart apache :
+
+```
+/etc/init.d/apache2 restart
+```
+
+
+### Windows
+
+Just install [Wamp Server](http://www.wampserver.com/) if not already done and launch it.
+Our squt installation is located in the cygwin folder, this is why we have to create an alias for Apache, as cygwin is probably not the folder in which you put your PHP sources usually !
+
+So, let's edit httpd.conf (in the system tray, left click on the Wamp icon > Apache > httpd.conf), and add the following at the end of the file :
+
+```
+Alias /squt "/path/to/cygwin/usr/src/squt/" 
+<Directory "/path/to/cygwin/usr/src/squt/">
+    Options Indexes FollowSymLinks MultiViews
+    AllowOverride all
+        Order Allow,Deny
+             Allow from all
+</Directory>
+```
+
+Now restart the Wamp services from the Wamp menu.
 
 
 ## Configuring squt
 
-The only thing to configure is the way PHP will get the parsing information from the Perl parser. This is in the [front-end/config.php](../blob/master/front-end/config.php) file.
+The only thing to configure inside squt is the way PHP will get the parsing information from the Perl parser. This is in the [front-end/config.php](../blob/master/front-end/config.php) file.
+
+
+
+## Running squt
+
+
+Go to [http://localhost/squt/front-end/squt.html](http://localhost/squt/front-end/squt.html).
 
 
 
@@ -148,17 +184,20 @@ SET LANG=fr_FR.UTF-8
 ### Compilation error with unvis.c
 
 If you get this error when make-ing mysql :
+
 ```bash
 np/unvis.c:81: error: parse error before "int"
 np/unvis.c:86: error: parse error before '{' token
 ```
 
-Commenting the lines
+Commenting the lines :
+
 ```c
 ifdef __warn_references
 __warn_references(unvis,
     "warning: reference to compatibility unvis(); include <vis.h> for correct reference")
 \#endif
 ```
+
 in /usr/src/mysql-5.0.45/cmd-line-utils/libedit/np/unvis.c (lines 59-62)
 seems to fix the issue.
