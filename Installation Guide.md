@@ -1,6 +1,6 @@
 ## Installing dependencies
 
-### Ubuntu
+### Debian/Ubuntu
 
 
 First of all, let's install missing dependancies if necessary :
