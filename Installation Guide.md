@@ -29,12 +29,12 @@ Click "Next" until the end of the process, without adding any additional package
 Now we're going to relaunch Cygwin, but this time we will indicate to him an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
 
 ```bash
-/path/to/cygwin/bin/cygstart -- /path/to/setup.exe -K http://cygwinports.org/ports.gpg
+<path to cygwin>/bin/cygstart -- <path to cygwin>/setup.exe -K http://cygwinports.org/ports.gpg
 ```
 
-On the "Choose Download Site(s)" screen, choose some server in the list, then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add (making sure that both are highlighted). Click on "Next".
+On the "Choose Download Site(s)" screen, choose some server in the list (for instance ftp://cygwin.mirrors.pair.com), then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add (make sure that the two server names are highlighted). Click on "Next".
 
-On the "Select packages" screen, add the following ones (leave the default ones checked ; if several versions of the packages are proposed, check the most recent one) :
+On the "Select packages" screen, add the following ones from the "Search" input field (leave the default ones checked ; if several versions of the packages are proposed, check the most recent one) :
 ```
 git
 unzip
@@ -146,8 +146,8 @@ Our squt installation is located in the cygwin folder, this is why we have to cr
 So, let's edit httpd.conf (in the system tray, left click on the Wamp icon > Apache > httpd.conf), and add the following at the end of the file :
 
 ```
-Alias /squt "/path/to/cygwin/usr/src/squt/" 
-<Directory "/path/to/cygwin/usr/src/squt/">
+Alias /squt "<path to cygwin>/cygwin/usr/src/squt/" 
+<Directory "<path to cygwin>/cygwin/usr/src/squt/">
     Options Indexes FollowSymLinks MultiViews
     AllowOverride all
         Order Allow,Deny
