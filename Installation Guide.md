@@ -54,14 +54,34 @@ Then, go to the "The main thing" part, hereunder on this page, for the rest of t
 
 ## The main thing
 
+### Fetching the sources
 
 Now, let's clone squt and its submodules from GitHub in a directory, say /usr/src (we'll assume that you use this path in the following steps) :
 
 ```bash
-cd /usr/src
+git config --system http.sslverify false
 git clone --recursive --progress -v  "git://github.com/ducksmanager/squt.git"
+git config --system http.sslverify true
+cd squt
 ```
 
+There are 2 ways to install squt : running a script ; or launching the commands one by one if you prefer to understand what you are doing.
+
+### Installing the quick way
+
+squt has a Bash script allowing you to install it easily. Just run this command :
+
+```bash
+sh install_squt.sh
+```
+
+And let it run. Be advised that at the end of the process, the script will ask you the path of a MySQL directory. Just hit Enter and let the process finish.
+
+
+If you prefer to understand exactly what you are doing, follow the next session. You will run the same commands as those of the Bash script mentionned above.
+If you have run the script, skip to "Configuring Apache".
+
+### Installing the verbose way
 
 squt uses MySQL's source code to parse queries. That's why we now need to download MySQL 5.0.45's tgz (once again, I personally use /usr/src ; and yes, 5.0.45 is the only MySQL version supported by the parser for now), then extract it and remove the original tgz:
 
@@ -180,24 +200,3 @@ On Windows 8 Developer Preview, there may be an issue on make. To prevent it, ch
 ```bash
 SET LANG=fr_FR.UTF-8
 ```
-
-### Compilation error with unvis.c
-
-If you get this error when make-ing mysql :
-
-```bash
-np/unvis.c:81: error: parse error before "int"
-np/unvis.c:86: error: parse error before '{' token
-```
-
-Commenting the lines :
-
-```c
-ifdef __warn_references
-__warn_references(unvis,
-    "warning: reference to compatibility unvis(); include <vis.h> for correct reference")
-\#endif
-```
-
-in /usr/src/mysql-5.0.45/cmd-line-utils/libedit/np/unvis.c (lines 59-62)
-seems to fix the issue.
