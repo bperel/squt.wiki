@@ -188,7 +188,7 @@ The only thing to configure inside squt is the way PHP will get the parsing info
 
 
 Go to [http://localhost/squt/front-end/squt.html](http://localhost/squt/front-end/squt.html).
-
+For a deeper understanding of squt's features, have a look at the [[User Manual]].
 
 
 ## Known issues
