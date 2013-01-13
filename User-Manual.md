@@ -11,7 +11,7 @@ MySQL and squt related errors are logged in the text area located just under the
 
 The following MySQL features can currently be analyzed and displayed on squt's graph :
 * Direct SELECT fields
-* 1st-level FUNCTIONs in SELECT fields
+* Multi-level FUNCTIONs in SELECT fields
 * Table linking with multiple FROMs and a linking condition
 * Basic LEFT JOINs, INNER JOINs and RIGHT JOINs
 * Basic ORDER BY conditions
@@ -19,3 +19,7 @@ The following MySQL features can currently be analyzed and displayed on squt's g
 ## Debug mode
 
 If you want to have more information about why squt complained about your query, just append _?debug_ to the front-end URL (i.e. [[http://localhost/squt/front-end/squt.html?debug]]). With this mode, the graph isn't displayed and debug information is added to the error log. Don't forget to copy your query in the clipboard before you reload the page with the new URL !
+
+## Known issues
+
+* squt displays a warning if a dynamic function-made field is used in a WHERE or ORDER BY clause
