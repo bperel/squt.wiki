@@ -42,6 +42,7 @@ zlib
 mingw-zlib1
 gcc-g++
 perl
+readline
 libncurses-devel
 wget
 cmake
