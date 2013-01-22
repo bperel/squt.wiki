@@ -78,8 +78,8 @@ sh install_squt.sh
 And let it run. Be advised that at the end of the process, the script will ask you the path of a MySQL directory. Just hit Enter and let the process finish.
 
 
-If you prefer to understand exactly what you are doing, follow the next session. You will run the same commands as those of the Bash script mentionned above.
-If you have run the script, skip to "Configuring Apache".
+If you prefer to understand exactly what you are doing, follow the next section. You will run the same commands as those of the Bash script mentionned above.
+Once you have run the script, skip to "Configuring Apache".
 
 ### Installing the verbose way
 
