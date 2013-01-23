@@ -9,7 +9,7 @@ First of all, let's install missing dependancies if necessary :
 apt-get install git unzip zlib1g g++ perl libncurses5-dev wget cmake make openssl patch
 ```
 
-If you don't have Apache and PHP, install the following packages too :
+If you don't have Apache or PHP, install the following packages too :
 
 ```bash
 apt-get install apache2 php libapache2-mod-php5
@@ -20,19 +20,19 @@ Then, go to the "The main thing" part, hereunder on this page, for the rest of t
 ### Windows
 
 
-If not already done, download Cygwin from http://cygwin.com/setup.exe and run it.
+If not already done, download Cygwin from http://cygwin.com/setup.exe (I recommand to put in on a drive root, for instance C:\cygwin : Cygwin doesn't like spaces in paths) and run it.
 
 Check "Install from Internet".
 On Choose Download Site(s) page, select a distro mirror.
 Click "Next" until the end of the process, without adding any additional package for the moment.
 
-Now we're going to relaunch Cygwin, but this time we will indicate to him an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
+Now we're going to relaunch Cygwin, but this time we will indicate him an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
 
 ```bash
 <path to cygwin>/bin/cygstart -- <path to cygwin>/setup.exe -K http://cygwinports.org/ports.gpg
 ```
 
-On the "Choose Download Site(s)" screen, choose some server in the list (for instance ftp://cygwin.mirrors.pair.com), then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add (make sure that the two server names are highlighted). Click on "Next".
+On the "Choose Download Site(s)" screen, choose some server in the list (for instance ftp://cygwin.mirrors.pair.com), then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add. Make sure that the two server names are highlighted, then click on "Next".
 
 On the "Select packages" screen, add the following ones from the "Search" input field (leave the default ones checked ; if several versions of the packages are proposed, check the most recent one) :
 ```
@@ -50,7 +50,7 @@ libopenssl100
 patch
 ```
 
-Then, go to the "The main thing" part, hereunder on this page, for the rest of the installation.
+Then, launch cygwin.bat from the Cygwin installation path and go to the next section.
 
 ## The main thing
 
@@ -65,7 +65,7 @@ git config --system http.sslverify true
 cd squt
 ```
 
-There are 2 ways to install squt : running a script ; or launching the commands one by one if you prefer to understand what you are doing.
+There are 2 ways to install squt : running a script that will do all the job ; or launching the commands one by one if you prefer to understand what you are doing.
 
 ### Installing the quick way
 
@@ -83,7 +83,7 @@ Once you have run the script, skip to "Configuring Apache".
 
 ### Installing the verbose way
 
-squt uses MySQL's source code to parse queries. That's why we now need to download MySQL 5.0.45's tgz (once again, I personally use /usr/src ; and yes, 5.0.45 is the only MySQL version supported by the parser for now), then extract it and remove the original tgz:
+squt uses the MySQL source code to parse queries. That's why we now need to download MySQL 5.0.45's tgz (once again, I personally use /usr/src ; and yes, 5.0.45 is the only MySQL version supported by the parser for now), then let's extract it and remove the original tgz:
 
 ```bash
 cd /usr/src
@@ -108,7 +108,7 @@ cd /usr/src/mysql-5.0.45
 make
 ```
 
-To complete our work with the compilation of MySQL we need to make the MySQL be shared :
+To complete our work with the compilation of MySQL we need to make the MySQL library to be shared :
 ```bash
 cd /usr/src/mysql-5.0.45
 cd sql/share
@@ -122,7 +122,7 @@ cd /usr/src/squt/parser/DBIx-MyParse-0.88/
 perl Makefile.PL
 ```
 
-Here MyParse asks you where is the MySQL source located. If you chose the same path as me (/usr/src/mysql-5.0.45), just hit Enter.
+Here MyParse asks you where the MySQL source is located. If you chose the same path as me (/usr/src/mysql-5.0.45), just hit Enter.
 We're nearly there ! Let's install MyParse :
 
 ```bash
@@ -132,7 +132,7 @@ mkdir /tmp/myparse/test
 make test
 ```
 
-Done ? No error ? All is left to do is configuring squt ! It will be quick.
+Done ? No error ? All is left to do is configuring Apache a bit, then squt ! It will be quick.
 
 
 ## Configuring Apache
@@ -160,8 +160,8 @@ Then restart apache :
 
 ### Windows
 
-Just install [Wamp Server](http://www.wampserver.com/) if not already done and launch it.
-Our squt installation is located in the cygwin folder, this is why we have to create an alias for Apache, as cygwin is probably not the folder in which you put your PHP sources usually !
+Install [Wamp Server](http://www.wampserver.com/) if you haven't already, then launch it.
+Our squt installation is located in the cygwin folder, this is why we have to create an alias for Apache, as cygwin is probably not the folder in which you put your PHP sources usually.
 
 So, let's edit httpd.conf (in the system tray, left click on the Wamp icon > Apache > httpd.conf), and add the following at the end of the file :
 
@@ -180,7 +180,7 @@ Now restart the Wamp services from the Wamp menu.
 
 ## Configuring squt
 
-The only thing to configure inside squt is the way PHP will get the parsing information from the Perl parser. This is in the [front-end/config.php](../blob/master/front-end/config.php) file.
+The only thing to configure in squt is the path where squt is installed (if you chose the same paths as me, it's /usr/src) and, if using Cygwin on Windows, where Cygwin is installed. This configuration is located in the [front-end/config.php](../blob/master/front-end/config.php) file.
 
 
 
@@ -195,7 +195,7 @@ For a deeper understanding of squt's features, have a look at the [[User Manual]
 
 ### Bug with Cygwin, Windows 8 and the LANG environment variable
 
-On Windows 8 Developer Preview, there may be an issue on make. To prevent it, change the LANG environment variable before running make :
+On Windows 8, an issue on make can occur. If you see this error; change the LANG environment variable before running make again :
 
 ```bash
 SET LANG=fr_FR.UTF-8
