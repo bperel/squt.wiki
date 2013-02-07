@@ -104,10 +104,14 @@ cat /usr/src/squt/parser/DBIx-MyParse-0.88/mysql.patch | patch -p1
 Now, let's build MySQL from our patched source (now is the time to take a cup of coffee : it can take a while) :
 
 ```bash
+export CC="gcc -fPIC"
+export CXX="g++ -fPIC"
 cd /usr/src/mysql-5.0.45
 ./configure --with-embedded-server --enable-shared
 make
 ```
+
+Note that adding the fPIC option to gcc and g++ allows to prevent having a bug related to MySQL 5.0.45's MakeFile. We will set the modified variables to their original values again at the end of the installation process.
 
 To complete our work with the compilation of MySQL we need to make the MySQL library to be shared :
 ```bash
@@ -116,10 +120,11 @@ cd sql/share
 make install
 ```
 
-All right, now we need to install our parser friend MyParse. Here we go :
+All right, now we need to install our parser friend MyParse, and the JSON module that it needs. Here we go :
 
 ```bash
 cd /usr/src/squt/parser/DBIx-MyParse-0.88/
+PERL_MM_USE_DEFAULT=1 perl -MCPAN -e 'install JSON::PP'
 perl Makefile.PL
 ```
 
@@ -131,12 +136,14 @@ make install
 mkdir /tmp/myparse
 mkdir /tmp/myparse/test
 make test
+export CC="gcc"
+export CXX="g++"
 ```
 
 Done ? No error ? All is left to do is configuring Apache a bit, then squt ! It will be quick.
 
 
-## Configuring Apache
+## Configuring Apache and setting permissions
 
 ### Debian/Ubuntu
 
@@ -158,6 +165,10 @@ Then restart apache :
 /etc/init.d/apache2 restart
 ```
 
+We also need to make sure the log file is accessible from PHP :
+```
+chmod 666 /usr/src/squt/front-end/error_output.log
+```
 
 ### Windows
 
