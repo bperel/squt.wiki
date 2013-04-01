@@ -165,6 +165,16 @@ Then restart apache :
 /etc/init.d/apache2 restart
 ```
 
+Note : if Apache complains with a message like this : 
+```Restarting web server: apache2apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName```
+
+Add the following line to the configuration file you just edited :
+```
+ServerName localhost
+```
+and restart Apache again.
+(end of note)
+
 We also need to make sure the log file is accessible from PHP :
 ```
 chmod 666 /usr/src/squt/front-end/error_output.log
@@ -189,6 +199,15 @@ Alias /squt "<path to cygwin>/cygwin/usr/src/squt/"
 
 Now restart the Wamp services from the Wamp menu.
 
+Note : if you see in the Apache logs that it complains with a message like this : 
+```Restarting web server: apache2apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName```
+
+Add the following line to the configuration file you just edited :
+```
+ServerName localhost
+```
+and restart Wamp again.
+(end of note)
 
 ## Configuring squt
 
