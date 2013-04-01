@@ -147,7 +147,7 @@ Done ? No error ? All is left to do is configuring Apache a bit, then squt ! It 
 
 ### Debian/Ubuntu
 
-Edit httpd.conf or apache.conf, and add the following at the end of the file :
+Edit httpd.conf or apache.conf (located in /etc/init.d/apache2), and add the following at the end of the file :
 
 ```
 Alias /squt "/usr/src/squt/" 
