@@ -12,7 +12,9 @@ You can launch squt's tests manually by visiting the [test.html](../blob/master/
 ## Auto testing
 
 squt has been made to allow easy automatic testing from continuous integration servers. The following steps apply for [Jenkins](http://jenkins-ci.org), but similar results can be achieved with other CI tools : 
+
 1. Download and install [PhantomJS](http://phantomjs.org/download.html), a headless Webkit browser.
+
 2. Now, create a new, empty job on Jenkins. What we want here is :
  * Run our test suite, get the Qunit test results and store them in a JUnit-style XML.
  * Make Jenkins read these test results.
