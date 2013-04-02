@@ -23,3 +23,7 @@ If you want to have more information about why squt complained about your query,
 ## Known issues
 
 * squt displays a warning if a dynamic function-made field is used in a WHERE or ORDER BY clause
+
+## Going a bit further
+
+Wonder how it all works ? Have a look at the well-named [[How it works]] page.
