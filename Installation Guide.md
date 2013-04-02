@@ -166,7 +166,9 @@ Then restart apache :
 ```
 
 Note : if Apache complains with a message like this : 
-```Restarting web server: apache2apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName```
+
+> Restarting web server: apache2apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName
+
 
 Add the following line to the configuration file you just edited :
 ```
@@ -200,7 +202,8 @@ Alias /squt "<path to cygwin>/cygwin/usr/src/squt/"
 Now restart the Wamp services from the Wamp menu.
 
 Note : if you see in the Apache logs that it complains with a message like this : 
-```Restarting web server: apache2apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName```
+
+> Restarting web server: apache2apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName
 
 Add the following line to the configuration file you just edited :
 ```
