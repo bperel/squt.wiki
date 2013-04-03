@@ -12,7 +12,7 @@ apt-get install git unzip zlib1g g++ perl libncurses5-dev wget cmake make openss
 If you don't have Apache or PHP, install the following packages too :
 
 ```bash
-apt-get install apache2 php libapache2-mod-php5
+apt-get install apache2 php5 libapache2-mod-php5
 ```
 
 Then, go to the "The main thing" part, hereunder on this page, for the rest of the installation.
