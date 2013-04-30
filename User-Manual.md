@@ -22,8 +22,8 @@ If you want to have more information about why squt complained about your query,
 
 ## Known issues
 
-* squt displays a warning if a dynamic function-made field is used in a WHERE or ORDER BY clause
+See [[https://github.com/ducksmanager/squt/issues]].
 
 ## Going a bit further
 
-Wonder how it all works ? Have a look at the well-named [[How it works]] page.
+Wonder how it all works ? Have a look at the well-named [[How it works]] page. If you feel you're in to hack the code, the [[Testing]] wiki page may interest you
