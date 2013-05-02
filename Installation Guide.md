@@ -23,10 +23,10 @@ Then, go to the "The main thing" part, hereunder on this page, for the rest of t
 If not already done, download Cygwin from http://cygwin.com/setup.exe (I recommand to put in on a drive root, for instance C:\cygwin : Cygwin doesn't like spaces in paths) and run it.
 
 Check "Install from Internet".
-On Choose Download Site(s) page, select a distro mirror.
+On the Choose Download Site(s) screen, select a distro mirror.
 Click "Next" until the end of the process, without adding any additional package for the moment.
 
-Now we're going to relaunch Cygwin, but this time we will indicate him an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
+Now we're going to relaunch Cygwin, but this time we will specify an extra mirror address, in order to get packages that default mirrors don't have. To do so, launch Cygwin the following way from your cmd.exe shell :
 
 ```bash
 <path to cygwin>/bin/cygstart -- <path to cygwin>/setup.exe -K http://cygwinports.org/ports.gpg
@@ -34,7 +34,7 @@ Now we're going to relaunch Cygwin, but this time we will indicate him an extra 
 
 On the "Choose Download Site(s)" screen, choose some server in the list (for instance ftp://cygwin.mirrors.pair.com), then enter ftp://ftp.cygwinports.org/pub/cygwinports in the "User URL" field and press Add. Make sure that the two server names are highlighted, then click on "Next".
 
-On the "Select packages" screen, add the following ones from the "Search" input field (leave the default ones checked ; if several versions of the packages are proposed, check the most recent one) :
+On the "Select packages" screen, add the following ones using the "Search" input field (leave the default ones checked ; if several versions of the packages are proposed, check the most recent one) :
 ```
 git
 unzip
@@ -50,6 +50,8 @@ make
 libopenssl100
 patch
 ```
+
+Click "Next" and wait until the end of the packages download and installation.
 
 Then, launch cygwin.bat from the Cygwin installation path and go to the next section.
 
@@ -76,7 +78,7 @@ squt has a Bash script allowing you to install it easily. Just run this command 
 sh install_squt.sh
 ```
 
-And let it run. Be advised that at the end of the process, the script will ask you the path of a MySQL directory. Just hit Enter and let the process finish.
+And let it run. Be advised that the script will ask you the path of a MySQL directory.
 
 
 If you prefer to understand exactly what you are doing, follow the next section. You will run the same commands as those of the Bash script mentionned above.
