@@ -72,7 +72,10 @@ There are 2 ways to install squt : running a script that will do all the job ; o
 
 ### Installing the quick way
 
-squt has a Bash script allowing you to install it easily. Just run this command :
+squt has a Bash script allowing you to install it easily. 
+If you prefer to understand exactly what you are doing, follow the next section. You will run the same commands as those of the Bash script mentionned above.
+
+To install squt the quick way, just run this command :
 
 ```bash
 sh install_squt.sh
@@ -81,7 +84,6 @@ sh install_squt.sh
 And let it run. Be advised that the script will ask you the path of a MySQL directory (if you chose the same as me, it is /usr/src/mysql-5.0.45).
 
 
-If you prefer to understand exactly what you are doing, follow the next section. You will run the same commands as those of the Bash script mentionned above.
 Once you have run the script, skip to "Configuring Apache".
 
 ### Installing the verbose way
