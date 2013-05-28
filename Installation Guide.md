@@ -78,7 +78,7 @@ squt has a Bash script allowing you to install it easily. Just run this command 
 sh install_squt.sh
 ```
 
-And let it run. Be advised that the script will ask you the path of a MySQL directory.
+And let it run. Be advised that the script will ask you the path of a MySQL directory (if you chose the same as me, it is /usr/src/mysql-5.0.45).
 
 
 If you prefer to understand exactly what you are doing, follow the next section. You will run the same commands as those of the Bash script mentionned above.
