@@ -81,27 +81,27 @@ To install squt the quick way, just run this command :
 sh install_squt.sh
 ```
 
-And let it run. Be advised that the script will ask you the path of a MySQL directory (if you chose the same as me, it is /usr/src/mysql-5.0.45).
+And let it run. Be advised that the script will ask you the path of a MySQL directory (if you chose the same as me, it is /usr/src/mysql-5.0.51a).
 
 
 Once you have run the script, skip to "Configuring Apache".
 
 ### Installing the verbose way
 
-squt uses the MySQL source code to parse queries. That's why we now need to download MySQL 5.0.45's tgz (once again, I personally use /usr/src ; and yes, 5.0.45 is the only MySQL version supported by the parser for now), then let's extract it and remove the original tgz:
+squt uses the MySQL source code to parse queries. That's why we now need to download MySQL 5.0.51a's tgz (once again, I personally use /usr/src ; 5.0.45 and 5.0.51a are the only MySQL version officially supported by the parser for now), then let's extract it and remove the original tgz:
 
 ```bash
 cd /usr/src
-wget http://downloads.mysql.com/archives/mysql-5.0/mysql-5.0.45.tar.gz
-tar xvzf mysql-5.0.45.tar.gz
-rm mysql-5.0.45.tar.gz
+wget http://downloads.mysql.com/archives/mysql-5.0/mysql-5.0.51a.tar.gz
+tar xvzf mysql-5.0.51a.tar.gz
+rm mysql-5.0.51a.tar.gz
 ```
 
 In order to make MyParse (the Perl module that will parse your MySQL queries) work, we need to patch the MySQL source :
 
 ```bash
-cd /usr/src/mysql-5.0.45
-cat /usr/src/squt/parser/DBIx-MyParse-0.88/mysql.patch | patch -p1
+cd /usr/src/mysql-5.0.51a
+cat /usr/src/squt/parser/DBIx-MyParse-0.88/patches/mysql-5.0.51a.patch | patch -p1
 ```
 
 
@@ -110,16 +110,16 @@ Now, let's build MySQL from our patched source (now is the time to take a cup of
 ```bash
 export CC="gcc -fPIC"
 export CXX="g++ -fPIC"
-cd /usr/src/mysql-5.0.45
+cd /usr/src/mysql-5.0.51a
 ./configure --with-embedded-server --enable-shared
 make
 ```
 
-Note that adding the fPIC option to gcc and g++ allows to prevent having a bug related to MySQL 5.0.45's MakeFile. We will set the modified variables to their original values again at the end of the installation process.
+Note that adding the fPIC option to gcc and g++ allows to prevent having a bug related to MySQL's MakeFile. We will set the modified variables to their original values again at the end of the installation process.
 
 To complete our work with the compilation of MySQL we need to make the MySQL library to be shared :
 ```bash
-cd /usr/src/mysql-5.0.45
+cd /usr/src/mysql-5.0.51a
 cd sql/share
 make install
 ```
@@ -132,7 +132,7 @@ PERL_MM_USE_DEFAULT=1 perl -MCPAN -e 'install JSON::PP'
 perl Makefile.PL
 ```
 
-Here MyParse asks you where the MySQL source is located. If you chose the same path as me (/usr/src/mysql-5.0.45), just hit Enter.
+Here MyParse asks you where the MySQL source is located. If you chose the same path as me (/usr/src/mysql-5.0.51a), just hit Enter.
 We're nearly there ! Let's install MyParse :
 
 ```bash
