@@ -81,8 +81,7 @@ To install squt the quick way, just run this command :
 sh install_squt.sh
 ```
 
-And let it run. Be advised that the script will ask you the path of a MySQL directory (if you chose the same as me, it is /usr/src/mysql-5.0.51a).
-
+And let it run.
 
 Once you have run the script, skip to "Configuring Apache".
 
@@ -132,7 +131,6 @@ PERL_MM_USE_DEFAULT=1 perl -MCPAN -e 'install JSON::PP'
 perl Makefile.PL
 ```
 
-Here MyParse asks you where the MySQL source is located. If you chose the same path as me (/usr/src/mysql-5.0.51a), just hit Enter.
 We're nearly there ! Let's install MyParse :
 
 ```bash
