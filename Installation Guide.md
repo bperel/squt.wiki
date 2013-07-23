@@ -6,7 +6,7 @@
 First of all, let's install missing dependancies if necessary :
 
 ```bash
-apt-get install git unzip zlib1g zlib1g-dev g++ perl libncurses5-dev wget cmake make openssl patch
+apt-get install git unzip zlib1g zlib1g-dev g++ perl libncurses5-dev wget cmake make openssl patch autoconf
 ```
 
 If you don't have Apache or PHP, install the following packages too :
