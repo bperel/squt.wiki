@@ -3,7 +3,7 @@ Tests on squt allow to check its correct behavior when handling several types of
 * Its parsing output is identical to the expected one
 * Its rendering as a graph doesn't throw any JavaScript error
 
-The tests are made using [qunitjs.com](QUnit).
+The tests are made using [qunit](https://github.com/jquery/qunit).
 
 ## Manual testing
 
