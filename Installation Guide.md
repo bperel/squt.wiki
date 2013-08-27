@@ -20,7 +20,7 @@ Then, go to the "The main thing" part, hereunder on this page, for the rest of t
 ### Windows
 
 
-If not already done, download Cygwin from http://cygwin.com/setup.exe (I recommand to put in on a drive root, for instance C:\cygwin : Cygwin doesn't like spaces in paths) and run it.
+If not already done, download Cygwin from http://cygwin.com/setup-x86.exe (32-bit machine) or http://cygwin.com/setup-x86_64.exe (64-bit machine). I recommand to put in on a drive root, for instance C:\cygwin : Cygwin doesn't like spaces in paths. Now run it.
 
 Check "Install from Internet".
 On the Choose Download Site(s) screen, select a distro mirror.
