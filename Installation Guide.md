@@ -83,7 +83,7 @@ sh install_squt.sh
 
 And let it run.
 
-Note that arguments can be specified to this bash script in order, for instance, to use an already existing MySQL directory. Type
+Note that arguments can be specified to this bash script in order, for instance, to use an already existing MySQL directory or specify a specific MySQL version to download and use. Type
 
 ```bash
 sh install_squt.sh --help
