@@ -83,6 +83,14 @@ sh install_squt.sh
 
 And let it run.
 
+Note that arguments can be specified to this bash script in order, for instance, to use an already existing MySQL directory. Type
+
+```bash
+sh install_squt.sh --help
+```
+
+for usage information (end of note).
+
 Once you have run the script, skip to "Configuring Apache".
 
 ### Installing the verbose way
