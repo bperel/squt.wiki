@@ -62,6 +62,7 @@ Then, launch cygwin.bat from the Cygwin installation path and go to the next sec
 Now, let's clone squt and its submodules from GitHub in a directory, say /usr/src (we'll assume that you use this path in the following steps) :
 
 ```bash
+cd /usr/src
 git config --system http.sslverify false
 git clone --recursive --progress -v  "git://github.com/ducksmanager/squt.git"
 git config --system http.sslverify true
