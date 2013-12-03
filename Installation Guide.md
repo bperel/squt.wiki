@@ -216,7 +216,7 @@ and restart Wamp again.
 
 ## Configuring squt
 
-The only thing to configure in squt is the path where squt is installed (if you chose the same paths as me, it's /usr/src) and, if using Cygwin on Windows, where Cygwin is installed. This configuration is located in the [front-end/config.php](../blob/master/front-end/config.php) file.
+The only thing to configure in squt is the path where squt is installed (if you chose the same paths as me, it's /usr/src) and, if using Cygwin on Windows, where Cygwin is installed. This configuration is located in the [front-end/conf.ini](../blob/master/front-end/conf.ini) file.
 
 
 
