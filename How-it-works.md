@@ -1,3 +1,3 @@
-Here is a quick sequence diagram of how squt works :
+Here is a quick flow chart about how squt works :
 
-![Sequence diagram](http://www.gliffy.com/go/publish/image/4452183/L.png)
+![Flow chart](http://www.gliffy.com/go/publish/image/5215357/L.png)
