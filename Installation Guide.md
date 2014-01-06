@@ -74,7 +74,7 @@ There are 2 ways to install squt : running a script that will do all the job ; o
 ### Installing the quick way
 
 squt has a Bash script allowing you to install it easily. 
-If you prefer to understand exactly what you are doing, follow the next section. You will run the same commands as those of the Bash script mentionned above.
+If you prefer to understand exactly what you are doing, follow the next section. You will run the same commands as those of the Bash script named install_squt.sh.
 
 To install squt the quick way, just run this command :
 
@@ -84,7 +84,7 @@ sh install_squt.sh
 
 And let it run.
 
-Note that arguments can be specified to this bash script in order, for instance, to use an already existing MySQL directory or specify a specific MySQL version to download and use. Type
+Note that arguments can be specified to this bash script in order, for instance, to indicate a specific MySQL version to download and/or use. Type
 
 ```bash
 sh install_squt.sh --help
