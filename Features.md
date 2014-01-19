@@ -15,6 +15,8 @@ The following MySQL features can currently be analyzed and displayed on squt's g
 * Table linking with multiple FROMs and a linking condition
 * Basic LEFT JOINs, INNER JOINs and RIGHT JOINs
 * Basic ORDER BY conditions
+* One-level subqueries
+* Constants
 
 ## Debug mode
 
