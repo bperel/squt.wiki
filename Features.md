@@ -5,7 +5,7 @@ Once [installed](Installation Guide), you can run squt through its front-end ava
 
 A few queries are already built-in in order you to understand squt's representation symbols quickly. You can select one of them in the drop-down list then click "OK", and the corresponding graph will appear on the left side of the page. Of course you can also edit your custom query in the query field and see what happens.
 
-MySQL and squt related errors are logged in the text area located just under the query text area. Pay attention to it ! If a MySQL error occurred (a syntax error), squt won't display anything ; but if your forgot to put an alias to one on your fields for instance, a warning will be display and the displayed graph may not be complete.
+MySQL and squt related errors are logged in the text area located just under the query text area. Pay attention to it ! If a MySQL error occurred (a syntax error), squt won't display anything ; but if your forgot to put an alias to one on your fields for instance, a warning will be displayed and the displayed graph may not be complete.
 
 ## Features
 
