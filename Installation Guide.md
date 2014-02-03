@@ -233,7 +233,7 @@ The only thing to configure in squt is the path where squt is installed (if you 
 
 
 Go to [http://localhost/squt/front-end/squt.html](http://localhost/squt/front-end/squt.html).
-For a deeper understanding of squt's features, have a look at the [[User Manual]].
+For a deeper understanding of squt's features, have a look at the [[Features]] page.
 
 
 ## Known issues
