@@ -20,7 +20,7 @@ The following MySQL features can currently be analyzed and displayed on squt's g
 
 ### Debug mode
 
-If you want to have more information about why squt complained about your query, just append _?no_graph_ to the front-end URL (i.e. [[http://localhost/squt/front-end/squt.html?no_graph]]). With this mode, deub information displayed on the graph and/or in the logs.
+If you want to have more information about why squt complained about your query, just append _?debug_ to the front-end URL (i.e. [[http://localhost/squt/front-end/squt.html?debug]]). With this mode, debug information will be displayed on the graph and/or in the logs.
 
 ## Known issues
 
