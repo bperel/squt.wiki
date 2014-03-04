@@ -24,7 +24,7 @@ If you want to have more information about why squt complained about your query,
 
 ## Known issues
 
-See [[https://github.com/ducksmanager/squt/issues]].
+See [[https://github.com/bperel/squt/issues]].
 
 ## Going a bit further
 
