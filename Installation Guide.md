@@ -64,7 +64,7 @@ Now, let's clone squt and its submodules from GitHub in a directory, say /usr/sr
 ```bash
 cd /usr/src
 git config --system http.sslverify false
-git clone --recursive --progress -v  "git://github.com/ducksmanager/squt.git"
+git clone --recursive --progress -v  "git://github.com/bperel/squt.git"
 git config --system http.sslverify true
 cd squt
 ```
