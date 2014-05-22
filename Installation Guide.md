@@ -125,7 +125,7 @@ make
 
 Note that adding the fPIC option to gcc and g++ allows to prevent having a bug related to MySQL's MakeFile. We will set the modified variables to their original values again at the end of the installation process.
 
-To complete our work with the compilation of MySQL we need to make the MySQL library to be shared :
+To complete our work with the compilation of MySQL we need to share the MySQL library :
 ```bash
 cd /usr/src/mysql-5.0.67
 cd sql/share
