@@ -17,6 +17,7 @@ The following MySQL features can currently be analyzed and displayed on squt's g
 * Basic ORDER BY conditions
 * One-level subqueries
 * Constants
+* Limits
 
 ### Debug mode
 
