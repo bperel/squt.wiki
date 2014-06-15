@@ -17,7 +17,12 @@ The following MySQL features can currently be analyzed and displayed on squt's g
 * Basic ORDER BY conditions
 * One-level subqueries
 * Constants
-* The DISTINCT keyword
+* Most options provided my MySQL 5.0.x  :
+ * DISTINCT
+ * HIGH_PRIORITY
+ * SQL_NO_CACHE
+ * etc.
+ * DESCRIBE, WITH ROLLUP and WITH CUBE are not yet supported.
 * Limits
 
 ### Debug mode
