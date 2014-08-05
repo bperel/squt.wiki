@@ -96,20 +96,20 @@ Once you have run the script, skip to "Configuring Apache".
 
 ### Installing the verbose way
 
-squt uses the MySQL source code to parse queries. That's why we now need to download MySQL 5.0.67's tgz (once again, I personally use /usr/src ; 5.0.45, 5.0.51a and 5.0.67 are the only MySQL version officially supported by the parser for now), then let's extract it and remove the original tgz:
+squt uses the MySQL source code to parse queries. That's why we now need to download MySQL 5.0.96's tgz (once again, I personally use /usr/src ; 5.0.45 to 5.0.96 are the only MySQL versions officially supported by the parser for now), then let's extract it and remove the original tgz:
 
 ```bash
 cd /usr/src
-wget http://downloads.mysql.com/archives/mysql-5.0/mysql-5.0.67.tar.gz
-tar xvzf mysql-5.0.67.tar.gz
-rm mysql-5.0.67.tar.gz
+wget https://dev.mysql.com/get/Downloads/MySQL-5.0/mysql-5.0.96.tar.gz
+tar xvzf mysql-5.0.96.tar.gz
+rm mysql-5.0.96.tar.gz
 ```
 
 In order to make MyParse (the Perl module that will parse your MySQL queries) work, we need to patch the MySQL source :
 
 ```bash
-cd /usr/src/mysql-5.0.67
-cat /usr/src/squt/parser/DBIx-MyParse-0.88/patches/mysql-5.0.67.patch | patch -p1
+cd /usr/src/mysql-5.0.96
+cat /usr/src/squt/parser/DBIx-MyParse-0.88/patches/mysql-5.0.96.patch | patch -p1
 ```
 
 
@@ -118,7 +118,7 @@ Now, let's build MySQL from our patched source (now is the time to take a cup of
 ```bash
 export CC="gcc -fPIC"
 export CXX="g++ -fPIC"
-cd /usr/src/mysql-5.0.67
+cd /usr/src/mysql-5.0.96
 ./configure --with-embedded-server --enable-shared
 make
 ```
@@ -127,7 +127,7 @@ Note that adding the fPIC option to gcc and g++ allows to prevent having a bug r
 
 To complete our work with the compilation of MySQL we need to share the MySQL library :
 ```bash
-cd /usr/src/mysql-5.0.67
+cd /usr/src/mysql-5.0.96
 cd sql/share
 make install
 ```
@@ -137,7 +137,7 @@ All right, now we need to install our parser friend MyParse, and the JSON module
 ```bash
 cd /usr/src/squt/parser/DBIx-MyParse-0.88/
 PERL_MM_USE_DEFAULT=1 perl -MCPAN -e 'install JSON::PP'
-perl Makefile.PL /usr/src/mysql-5.0.67
+perl Makefile.PL /usr/src/mysql-5.0.96
 ```
 
 We're nearly there ! Let's install MyParse :
