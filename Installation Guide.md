@@ -3,10 +3,10 @@
 ### Debian/Ubuntu
 
 
-First of all, let's install missing dependancies if necessary :
+First of all, let's install missing dependencies if necessary :
 
 ```bash
-apt-get install git unzip zlib1g zlib1g-dev g++ perl libncurses5-dev wget cmake make openssl patch autoconf
+apt-get install git unzip zlib1g zlib1g-dev g++ perl libncurses5-dev wget cmake make openssl patch autoconf npm
 ```
 
 If you don't have Apache or PHP, install the following packages too :
@@ -191,6 +191,13 @@ and restart Apache again.
 We also need to make sure the log file is accessible from PHP :
 ```
 chmod 666 /usr/src/squt/front-end/error_output.log
+```
+
+Finally, a Grunt task allows to include squt's JavaScript source files into squt.html, our front-end page. A concatenated squt.js file is also generated : 
+```
+npm install
+npm install grunt-cli
+grunt
 ```
 
 ### Windows
