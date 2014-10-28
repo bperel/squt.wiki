@@ -208,7 +208,7 @@ Our squt installation is located in the cygwin folder, this is why we have to cr
 So, let's edit httpd.conf (in the system tray, left click on the Wamp icon > Apache > httpd.conf), and add the following at the end of the file :
 
 ```
-Alias /squt "<path to cygwin>/cygwin/usr/src/squt/" 
+Alias /squt "<path to cygwin>/cygwin/usr/src/squt/front-end" 
 <Directory "<path to cygwin>/cygwin/usr/src/squt/">
     Options Indexes FollowSymLinks MultiViews
     AllowOverride all
@@ -239,7 +239,7 @@ The only thing to configure in squt is the path where squt is installed (if you 
 ## Running squt
 
 
-Go to [http://localhost/squt/front-end/squt.html](http://localhost/squt/front-end/squt.html).
+Go to [http://localhost/squt/squt.html](http://localhost/squt/squt.html).
 For a deeper understanding of squt's features, have a look at the [[Features]] page.
 
 
