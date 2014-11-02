@@ -23,7 +23,8 @@ The following MySQL features can currently be analyzed and displayed on squt's g
  * SQL_NO_CACHE
  * etc.
  * DESCRIBE, WITH ROLLUP and WITH CUBE are not yet supported.
-* Limits
+* GROUP BY and HAVING using fields (expressions are not yet supported)
+* LIMITs
 
 ### Debug mode
 
