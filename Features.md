@@ -1,7 +1,7 @@
 ### squt in a glance
 
 Once [installed](Installation Guide), you can run squt through its front-end available on your localhost :
-[[http://localhost/squt/front-end/squt.html]].
+[[http://localhost/squt/]].
 
 A few queries are already built-in in order you to understand squt's representation symbols quickly. You can select one of them in the drop-down list then click "OK", and the corresponding graph will appear on the left side of the page. Of course you can also edit your custom query in the query field and see what happens.
 
@@ -27,7 +27,7 @@ The following MySQL features can currently be analyzed and displayed on squt's g
 
 ### Debug mode
 
-If you want to have more information about why squt complained about your query, just append _?debug_ to the front-end URL (i.e. [[http://localhost/squt/front-end/squt.html?debug]]). With this mode, debug information will be displayed on the graph and/or in the logs.
+If you want to have more information about why squt complained about your query, just append _?debug_ to the front-end URL (i.e. [[http://localhost/squt/?debug]]). With this mode, debug information will be displayed on the graph and/or in the logs.
 
 ## Known issues
 
