@@ -193,7 +193,7 @@ We also need to make sure the log file is accessible from PHP :
 chmod 666 /usr/src/squt/front-end/error_output.log
 ```
 
-Finally, a Grunt task allows to include squt's JavaScript source files into squt.html, our front-end page. A concatenated squt.js file is also generated : 
+Finally, a Grunt task allows to include squt's JavaScript source files into index.html, our front-end page. A concatenated squt.js file is also generated : 
 ```
 npm install
 npm install grunt-cli
@@ -239,7 +239,7 @@ The only thing to configure in squt is the path where squt is installed (if you 
 ## Running squt
 
 
-Go to [http://localhost/squt/squt.html](http://localhost/squt/squt.html).
+Go to [http://localhost/squt/index.html](http://localhost/squt/index.html).
 For a deeper understanding of squt's features, have a look at the [[Features]] page.
 
 
