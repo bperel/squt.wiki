@@ -1,6 +1,6 @@
 Here is a quick flow chart about how squt works :
 
-![Flow chart](http://www.gliffy.com/go/publish/image/5215357/L.svg)
+![Flow chart](http://62.210.239.25/squt.png)
 
 squt uses :
 * Philip Stoev's [MyParse](http://search.cpan.org/~philips/DBIx-MyParse/) to parse MySQL queries
