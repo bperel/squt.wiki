@@ -3,7 +3,7 @@ Here is a quick flow chart about how squt works :
 ![Flow chart](http://62.210.239.25/squt.png)
 
 squt uses :
-* Philip Stoev's [MyParse](http://search.cpan.org/~philips/DBIx-MyParse/) to parse MySQL queries
+* Philip Stoev's [MyParse](https://github.com/bperel/DBIx-MyParse/) (forked), a MySQL query parser. We modified it slightly to handle more recent MySQL versions.
 * Mike Bostock's [d3](https://github.com/mbostock/d3.git) to handle the graph representation.
 * Marijn Haverbeke's [CodeMirror](https://github.com/marijnh/CodeMirror) for the in-browser code editor
 * Kevin Lindsey's [js-intersections](https://github.com/thelonious/js-intersections.git) for geometrical intersection calculations.
